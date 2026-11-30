@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16725d">
+  <title>온기 — 나에게 필요한 지원 찾기</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#233c35;background:#f4f7f5;font-size:16px;line-height:1.65;--green:#16725d;--line:#dce5df}
+    :root.large{font-size:19px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf6b16;outline-offset:3px}
+    button{border:1px solid var(--line);border-radius:10px;background:white;padding:.65rem 1rem;color:#233c35;font-weight:650}button:hover{background:#eff5f1}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#105846}
+    header{background:white;border-bottom:1px solid var(--line)}.header-inner,main,footer{max-width:1080px;margin:auto;padding:1.2rem 1.5rem}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-size:1.55rem;font-weight:850;color:var(--green)}.brand small{font-size:.9rem;font-weight:500;color:#52665e;margin-left:.7rem}
+    h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;letter-spacing:-.04em;margin:.5rem 0 1rem}h2{font-size:1.3rem;margin:0 0 .75rem}h3{font-size:1.18rem;line-height:1.5;margin:.7rem 0}.muted{color:#54675f}.small{font-size:.9rem}.notice{border:1px solid #e9d4ad;background:#fff8e9;border-radius:10px;padding:.75rem 1rem;margin:0 0 1.3rem;color:#6b4a16}
+    .intro{background:#e3f1e9;border-radius:18px;padding:1.7rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;margin-bottom:1.4rem}.eyebrow{font-size:.9rem;color:var(--green);font-weight:750;letter-spacing:.06em}.intro p{margin:.5rem 0}.intro-mark{display:grid;place-items:center;width:94px;height:94px;flex-shrink:0;border:1px solid #bedbca;border-radius:50%;font-size:2.8rem;color:var(--green);background:#f5fbf7}
+    .panel{background:white;border:1px solid var(--line);border-radius:16px;padding:1.5rem;margin-bottom:1.4rem}.step-top,.section-top,.card-top,.card-bottom,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem}.step-top{margin-bottom:1rem}.step-top p{margin:0}.progress{height:5px;background:#e8eee9;border-radius:5px;margin:1rem 0 1.5rem}.progress span{display:block;background:var(--green);height:100%;border-radius:5px;transition:width .2s}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.fields.triple{grid-template-columns:1fr 1fr 1fr}label.field{display:block;font-weight:650}input[type=number],select{width:100%;margin-top:.4rem;border:1px solid #acbeb3;border-radius:9px;background:white;padding:.7rem;color:#233c35}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%23465b50' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center;padding-right:2.4rem}.actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.2rem}.error{color:#9d3030;font-weight:600;margin:.5rem 0}
+    nav{display:flex;gap:.5rem;margin:1.5rem 0 1rem;flex-wrap:wrap}nav button[aria-pressed=true]{background:#233c35;color:white;border-color:#233c35}.section-top{margin:1.3rem 0 1rem}.section-top h2{margin:0}.section-top p{margin:.3rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.card{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:14px;padding:1.35rem}.card p{margin:.3rem 0}.card-bottom{border-top:1px solid #edf0ed;padding-top:1rem;margin-top:auto}.card .description{margin-bottom:1rem}.pill{display:inline-block;border-radius:6px;padding:.2rem .55rem;font-size:.88rem;font-weight:650;background:#e8f3ee;color:#175b48}.deadline{font-size:.9rem;font-weight:700;color:#175b48}.card-top .urgent{color:#83510d}.amount{font-size:1.45rem;font-weight:800;color:#12624f}.save{font-size:.9rem;padding:.45rem .75rem}.save[aria-pressed=true]{background:#e8f3ee;border-color:#9abfaf}.reason{font-size:.9rem;color:#52665e;margin-bottom:.6rem!important}.empty{grid-column:1/-1;text-align:center;padding:2rem;border:1px dashed #aebfb3;border-radius:14px;background:white}.empty h3{margin-top:0}input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--green)}.summary{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.status{font-size:.9rem;font-weight:650;color:#54675f}.check-count{font-size:.9rem;color:#54675f}
+    dialog{border:1px solid var(--line);border-radius:18px;padding:1.6rem;width:min(640px,calc(100% - 2rem));max-height:88vh;color:#233c35}dialog::backdrop{background:#152e27a6}dialog h2{font-size:1.6rem;margin:1rem 0}dialog h3{margin-top:1.5rem}dialog p{margin:.5rem 0}dialog ul{margin:.5rem 0;padding-left:1.3rem}dialog li{margin:.35rem 0}.dialog-top{display:flex;justify-content:space-between;align-items:center}.box{background:#f1f6f2;border-radius:10px;padding:1rem}.doc{display:flex;gap:.7rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:flex-start}.doc input{flex-shrink:0;margin-top:.3rem}.doc strong{display:block}.doc small{display:block;color:#54675f;font-size:.9rem}.link{color:#12624f;text-underline-offset:3px}.term{display:inline;font:inherit;font-weight:700;color:#12624f;background:none;border:none;border-bottom:2px dotted #12624f;border-radius:0;padding:0 .05rem;cursor:help}.term:hover,.term:focus-visible{background:#e8f3ee}.term-def{display:block;background:#fff8e9;border:1px solid #e9d4ad;border-radius:8px;padding:.5rem .7rem;margin:.4rem 0;font-size:.9rem;color:#6b4a16}.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);padding:.75rem 1rem;background:#233c35;color:white;border-radius:10px;box-shadow:0 6px 20px #0002;max-width:90vw;z-index:5}.toast:empty{display:none}footer{color:#54675f;font-size:.9rem;padding-bottom:2rem}footer p{margin:.4rem 0}.text-button{padding:.25rem .5rem;font-size:.9rem;background:transparent}body.large{font-size:1.18rem}body.large input,body.large select,body.large button{font-size:1em}[hidden]{display:none!important}
+    @media(max-width:640px){.header-inner,main,footer{padding:1rem}.brand small{display:none}.intro{padding:1.3rem}.intro-mark{display:none}.panel{padding:1.2rem}.grid,.fields,.fields.triple{grid-template-columns:1fr}.section-top{align-items:flex-start}.card{padding:1.15rem}.toolbar{flex-wrap:wrap}nav button{flex:1;padding:.65rem .6rem}dialog{padding:1.1rem}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header><div class="header-inner"><div class="brand">온기 <small>나에게 필요한 지원 찾기</small></div><button id="fontButton" aria-pressed="false">큰 글씨</button></div></header>
+  <main>
+    <p class="notice"><strong>실제 제도 정보 기반(2026년 11월 확인)</strong> · 복지로·관계부처가 공개한 청년 지원 제도를 정리했어요. 조건·금액·접수 기간은 예고 없이 바뀔 수 있으니, 신청 전 반드시 <a class="link" href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener noreferrer">복지로</a> 또는 <a class="link" href="https://www.gov.kr/" target="_blank" rel="noopener noreferrer">정부24</a>의 최신 공고를 확인하세요. 이 앱은 실제 자격 판정이나 신청 접수를 하지 않습니다.</p>
+    <section class="intro"><div><span class="eyebrow">혼자서도, 놓치지 않도록</span><h1>내게 맞는 지원을 찾고,<br>신청 준비까지 차근차근.</h1><p class="muted">간단한 질문으로 시작하고, 필요한 서류를 하나씩 챙겨보세요.</p></div><div class="intro-mark" aria-hidden="true">☘</div></section>
+    <section id="onboarding" class="panel" aria-labelledby="formTitle">
+      <div class="step-top"><h2 id="formTitle">나에게 맞는 지원 찾기</h2><p id="stepLabel" class="small muted">1 / 3단계</p></div>
+      <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+      <form id="profileForm">
+        <div data-step="0"><p class="muted">먼저 나이와 거주 지역을 알려주세요.</p><div class="fields">
+          <label class="field" for="age">만 나이<input id="age" name="age" type="number" min="0" max="120" step="1" placeholder="예: 25" required inputmode="numeric"></label>
+          <label class="field" for="region">거주 지역(시·도)<select id="region" name="region" required><option value="">선택해주세요</option><option>서울특별시</option><option>부산광역시</option><option>대구광역시</option><option>인천광역시</option><option>광주광역시</option><option>대전광역시</option><option>울산광역시</option><option>세종특별자치시</option><option>경기도</option><option>강원특별자치도</option><option>충청북도</option><option>충청남도</option><option>전북특별자치도</option><option>전라남도</option><option>경상북도</option><option>경상남도</option><option>제주특별자치도</option></select></label>
+        </div></div>
+        <div data-step="1" hidden><p class="muted">주거 지원을 찾기 위해 생활 형태를 확인해요.</p><div class="fields">
+          <label class="field" for="household">함께 사는 사람<select id="household" name="household"><option value="single">혼자 살아요</option><option value="family">가족·다른 사람과 살아요</option></select></label>
+          <label class="field" for="housing">주거 형태<select id="housing" name="housing"><option value="rent">월세</option><option value="lease">전세</option><option value="own">자가(본인 명의)</option><option value="family">가족 소유 집에 거주</option><option value="other">기타</option></select></label>
+        </div></div>
+        <div data-step="2" hidden><p class="muted" id="sensitiveHelp">소득·직업·보호종료 여부는 실제 제도의 조건을 비교하는 데 사용해요. 답하기 어렵다면 ‘모르겠어요’를 선택해도 됩니다.</p><div class="fields triple">
+          <label class="field" for="job">직업 상태<select id="job" name="job" aria-describedby="sensitiveHelp"><option value="seeking">취업 준비 중</option><option value="working">근로 중 (아르바이트 포함)</option><option value="other">학생·기타</option><option value="unknown">모르겠어요·답하지 않을래요</option></select></label>
+          <label class="field" for="income">월 소득 (세전)<select id="income" name="income" aria-describedby="sensitiveHelp"><option value="unknown">모르겠어요·답하지 않을래요</option><option value="low">100만 원 이하</option><option value="middle">100만 원 초과 ~ 250만 원 이하</option><option value="high">250만 원 초과</option></select></label>
+          <label class="field" for="independentYouth">보호종료(자립준비청년) 경험<select id="independentYouth" name="independentYouth" aria-describedby="sensitiveHelp"><option value="unknown">모르겠어요·답하지 않을래요</option><option value="no">아니요</option><option value="yes">네, 해당돼요</option></select></label>
+        </div></div>
+        <p id="formError" class="error" role="alert"></p>
+        <p class="small muted">입력값과 준비 기록은 이 브라우저에만 저장됩니다. 서버로 전송하지 않으며, 하단에서 모두 삭제할 수 있어요.</p>
+        <div class="actions"><button type="button" id="cancelEdit" hidden>취소</button><button type="button" id="backButton" hidden>이전</button><button class="primary" type="submit" id="nextButton">다음</button></div>
+      </form>
+    </section>
+    <section id="dashboard" hidden aria-label="맞춤 지원 목록">
+      <div class="toolbar"><div id="profileSummary" class="summary"></div><button id="editProfile">답변 수정</button></div>
+      <nav aria-label="보기 선택"><button data-tab="recommend" aria-pressed="true">맞춤 추천</button><button data-tab="saved" aria-pressed="false">관심·신청 관리</button></nav>
+      <div id="results"></div>
+    </section>
+  </main>
+  <footer><p>온기 · 1인 가구 사회초년생을 위한 간단한 청년 지원 탐색 도구</p><p>복지로·관계부처가 공개한 정보를 바탕으로 정리했어요. 실제 자격 판정과 신청 접수는 각 공식 기관에서 진행되며, 이 앱은 서류 체크와 신청 상태 기록만 도와줘요.</p><button id="resetButton" class="text-button">이 브라우저의 기록 모두 삭제</button><p id="storageWarning" class="error" role="status" hidden>브라우저 저장을 사용할 수 없어 이번에 입력한 내용은 새로고침하면 사라질 수 있습니다.</p></footer>
+  <dialog id="detail" aria-labelledby="detailTitle"><div id="detailContent"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    'use strict';
+    // 제도 데이터는 복지로·관계부처 공개 정보를 요약한 것으로, 2026년 11월 기준입니다. 최신 조건은 공식 링크에서 확인하세요.
+    const KEY = 'ongi-v2';
+    const $ = selector => document.querySelector(selector);
+    const REGIONS = ['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도'];
+    const freshState = () => ({version:2,profile:null,saved:{},large:false});
+    let storageFailed = false;
+    function readState(){
+      try {
+        const parsed = JSON.parse(localStorage.getItem(KEY));
+        if (!parsed || parsed.version !== 2) return freshState();
+        const result = freshState();
+        if (parsed.profile && Number.isInteger(parsed.profile.age) && parsed.profile.age >= 0 && parsed.profile.age <= 120 && REGIONS.includes(parsed.profile.region) && ['single','family'].includes(parsed.profile.household) && ['rent','lease','own','family','other'].includes(parsed.profile.housing) && ['seeking','working','other','unknown'].includes(parsed.profile.job) && ['low','middle','high','unknown'].includes(parsed.profile.income) && ['unknown','no','yes'].includes(parsed.profile.independentYouth)) result.profile = parsed.profile;
+        if (parsed.saved && typeof parsed.saved === 'object' && !Array.isArray(parsed.saved)) {
+          for (const [id,record] of Object.entries(parsed.saved)) if (/^[a-z]+$/.test(id) && record && ['관심','준비 중','제출 완료'].includes(record.status)) result.saved[id] = {status:record.status,docs:Array.isArray(record.docs)?record.docs.filter(x=>Number.isInteger(x)&&x>=0&&x<3):[]};
+        }
+        result.large = parsed.large === true;
+        return result;
+      } catch { storageFailed = true; return freshState(); }
+    }
+    let state = readState(), step = 0, tab = 'recommend', openedId = null, toastTimer;
+    const programs = [
+      {id:'rent',title:'청년월세 지원사업',agency:'국토교통부',category:'주거',amount:'월 최대 20만 원 (상시 접수)',age:[19,34],single:true,housing:'rent',incomeExcludeHigh:true,
+        status:{kind:'open',label:'상시 접수'},
+        description:'혼자 사는 무주택 청년의 월세 부담을 덜어주는 국토교통부 사업이에요. 2026년부터 상시사업으로 전환됐어요.',
+        eligibilityDetail:['만 19~34세 무주택 청년, 부모와 따로 거주','청년 단독가구: 기준 중위소득 60% 이하 · 재산 1억 2,200만 원 이하','원가구(청년+부모) 소득: 기준 중위소득 100% 이하 · 재산 4억 7,000만 원 이하','임차보증금 5,000만 원 이하 & 월세 70만 원 이하(보증금 환산액 합산 시 90만 원 이하까지 허용)'],
+        amountDetail:'월 최대 20만 원 현금 지원. 상시사업 전환 이후 지원 개월 수와 총 지원액이 확대되는 추세라 정확한 수치는 신청 시점 공고에서 확인해야 해요.',
+        applyMethod:'복지로(온라인) 또는 거주지 읍면동 주민센터 방문 신청',
+        officialUrl:'https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1306227_1141.html',
+        asOf:'2026년 11월 확인',caution:'지원 기간·총액 수치가 자료마다 달라 공식 공고 재확인이 필요해요.',
+        docs:[['주민등록등본','정부24 또는 주민센터','단독 거주 여부와 주소를 확인해요.'],['임대차계약서 사본','본인 보관','임차보증금과 월세 금액이 보이는지 확인해요.'],['소득·재산 확인 서류','관련 기관 발급','청년 단독가구와 원가구 소득 기준 확인에 쓰여요.']]},
+      {id:'work',title:'국민취업지원제도 (청년특례)',agency:'고용노동부',category:'취업',amount:'구직촉진수당 월 60만 원 · 최대 6개월',age:[18,34],job:'seeking',
+        status:{kind:'open',label:'상시 접수'},
+        description:'구직 중인 청년에게 수당을 주며 취업을 지원하는 고용노동부 사업이에요. 청년특례는 소득·경력 요건이 완화돼요.',
+        eligibilityDetail:['만 18~34세 청년(청년특례 적용)','청년특례는 일반 유형과 달리 소득 기준·취업 경험 요건이 면제돼요','가구 재산 5억 원 이하','구직 의사와 능력이 있고 구직활동에 성실히 참여할 수 있어야 해요'],
+        amountDetail:'구직촉진수당 월 60만 원씩 6개월(최대 360만 원), 부양가족이 있으면 가족수당이 추가돼요. 취업에 성공하면 별도의 취업성공수당도 받을 수 있어요.',
+        applyMethod:'고용24(work24.go.kr) 온라인 신청 또는 전국 고용센터 방문',
+        officialUrl:'https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do',
+        asOf:'2026년 11월 확인',caution:'지급액은 매년 조정될 수 있으니 고용24 공고로 다시 확인하세요.',
+        docs:[['신분증 사본','본인 지참','본인 확인용 서류예요.'],['구직활동 계획서','고용24에서 작성','수급자격 신청 시 함께 제출해요.'],['통장 사본','이용 중인 은행','구직촉진수당을 받을 계좌를 등록해요.']]},
+      {id:'leap',title:'청년도약계좌',agency:'금융위원회·서민금융진흥원',category:'자산형성',amount:'정부기여금 + 비과세 (신규가입 중단)',age:[19,34],incomeExcludeHigh:true,
+        status:{kind:'new-closed',label:'신규가입 중단'},
+        description:'매월 저축하면 정부가 기여금을 더해주고 이자소득을 비과세해주던 5년 만기 적금이에요.',
+        eligibilityDetail:['(신규 가입 당시 기준) 만 19~34세, 병역이행기간은 연령 계산에서 제외','개인소득 총급여 7,500만 원 이하(또는 종합소득 6,300만 원 이하)','가구소득 기준 중위소득 250% 이하'],
+        amountDetail:'월 최대 70만 원 납입 시 매월 최대 3.3만 원 정부기여금과 이자소득 비과세 혜택. 비과세 근거 법률이 2025년 12월 말 일몰되며 신규 가입이 종료됐고, 기존 가입자는 만기(가입 후 5년)까지 혜택을 유지해요.',
+        applyMethod:'신규가입은 종료됐어요. 기존 가입자는 가입 은행 앱에서 계속 이용할 수 있어요.',
+        officialUrl:'https://www.kinfa.or.kr/financialProduct/youthLeapAccount.do',
+        asOf:'2026년 11월 확인',caution:'신규 가입이 불가능하니, 비슷한 후속 상품이 있는지 서민금융진흥원 공지를 확인해보세요.',
+        docs:[['신분증 사본','본인 지참','비대면 실명 확인에 쓰여요.'],['소득 확인 서류','국세청 홈택스 등','개인·가구 소득 기준 확인용이에요.'],['계좌 개설·관리 서류','가입 은행 앱','기존 가입자의 자동이체 계좌 확인용이에요.']]},
+      {id:'savings',title:'청년내일저축계좌',agency:'보건복지부',category:'자산형성',amount:'월 저축 10만 원 → 정부매칭 최대 30만 원',age:[15,39],incomeRequireLow:true,
+        status:{kind:'periodic-closed',label:'2026년 모집 마감'},
+        description:'저소득 청년이 매월 저축하면 정부가 함께 적립해주는 보건복지부 자산형성 지원사업이에요.',
+        eligibilityDetail:['신청 당시 만 15~39세, 근로·사업소득 월 10만 원 이상','가구 소득인정액이 기준 중위소득 50% 이하(차상위 이하는 매칭 비율이 더 높아요)','3년 동안 꾸준히 저축을 유지해야 해요'],
+        amountDetail:'본인이 매월 10만 원을 저축하면 정부가 월 최대 30만 원(소득 수준별 매칭 비율 상향)을 함께 적립해, 3년 만기 시 최대 1,440만 원과 이자를 받을 수 있어요.',
+        applyMethod:'복지로(온라인) 또는 읍면동 행정복지센터 방문, 연 1회 정기 모집',
+        officialUrl:'https://m.bokjiro.go.kr/ssis-tem/cms/mob/customer/notice/1309680_1155.html',
+        asOf:'2026년 11월 확인',caution:'2026년 모집(5월)은 이미 마감됐어요. 보통 매년 상반기에 새 공고가 올라와요.',
+        docs:[['통장 사본','이용 중인 은행','매월 저축을 이체할 계좌예요.'],['소득 확인 서류','관련 기관 발급','근로·사업소득과 가구 소득인정액을 확인해요.'],['가족관계증명서','정부24 또는 주민센터','가구 구성원을 확인해요.']]},
+      {id:'counsel',title:'정신건강 심리상담 지원사업',agency:'보건복지부',category:'마음건강',amount:'심리상담 8회 · 최대 64만 원 상당',age:[0,120],
+        status:{kind:'open',label:'연중 접수(예산 소진 시 마감)'},
+        description:'정서적 어려움을 겪는 국민에게 전문 심리상담을 지원하는 사업으로, 자립준비청년·보호연장아동은 특례로 무료예요.',
+        eligibilityDetail:['정서적 어려움이 있고 다음 중 하나에 해당: 정신건강복지센터 등 의뢰 / 정신의료기관 진단서·소견서 / 국가건강검진 우울증 선별검사 10점 이상 / 자립준비청년·보호연장아동','자립준비청년·보호연장아동은 본인부담금이 전액 면제돼요','일반 국민은 소득 수준에 따라 본인부담금 0~30%가 있어요'],
+        amountDetail:'1회 50분 이상 전문 심리상담을 총 8회(최대 약 64만 원 상당) 지원해요.',
+        applyMethod:'복지로(온라인, 만 19세 이상 본인 신청) 또는 읍면동 행정복지센터 방문',
+        officialUrl:'https://m.bokjiro.go.kr/ssis-tem/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005567',
+        asOf:'2026년 11월 확인',caution:'신청 기간은 1~12월이며 예산이 소진되면 조기 마감될 수 있어요.',
+        docs:[['신분증 사본','본인 지참','본인 확인용 서류예요.'],['의뢰서 또는 진단서(해당 시)','정신건강복지센터·의료기관','의뢰·진단 경로에 따라 준비해요.'],['자립준비청년 확인서류(해당 시)','보호 종료 시설·지자체','본인부담금 면제 대상 확인용이에요.']]},
+      {id:'selfreliance',title:'자립준비청년 자립수당',agency:'보건복지부',category:'자립',amount:'매월 50만 원 · 보호 종료 후 최대 5년',age:[18,39],independentYouth:true,
+        status:{kind:'open',label:'상시 접수'},
+        description:'아동복지시설이나 가정위탁에서 보호가 끝난 자립준비청년의 안정적인 자립을 돕는 수당이에요.',
+        eligibilityDetail:['아동복지시설 또는 가정위탁에서 보호가 종료된 지 5년 이내인 자립준비청년','보호 종료 30일 전부터 사전 신청이 가능해요','지역(광역자치단체)별로 1,000만~2,000만 원 수준의 자립정착금이 별도로 지급돼요(금액은 지역마다 달라요)'],
+        amountDetail:'매월 50만 원을 보호 종료 후 최대 5년(최대 60회)간 매월 20일에 지급해요.',
+        applyMethod:'주소지 읍면동 행정복지센터 또는 복지로(온라인)',
+        officialUrl:'https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001175',
+        asOf:'2026년 11월 확인',caution:'자립정착금은 전국 공통이 아니라 거주 지역 공고를 따로 확인해야 해요.',
+        docs:[['보호종료 확인서','보호 종료 시설·지자체','자립준비청년 자격을 확인해요.'],['통장 사본','이용 중인 은행','자립수당을 받을 계좌예요.'],['주민등록등본','정부24 또는 주민센터','현재 주소를 확인해요.']]},
+      {id:'jeonse',title:'청년전용 버팀목전세자금',agency:'국토교통부·주택도시기금',category:'주거',amount:'전세자금 대출 최대 1.5억 원 · 연 2.2~3.3%',age:[19,34],housing:'lease',
+        status:{kind:'open',label:'상시 접수'},
+        description:'무주택 청년이 전세 보증금을 마련할 수 있도록 낮은 금리로 빌려주는 주택도시기금 대출이에요.',
+        eligibilityDetail:['만 19~34세 무주택 세대주(예비 세대주 포함), 중소기업 취업·창업자는 만 39세까지 연장','부부합산 연소득 5,000만 원 이하(신혼·다자녀가구는 기준이 더 높아요)','부부합산 순자산 3억 4,500만 원 이하','임차보증금 3억 원 이하 & 전용면적 85㎡ 이하 주택(만 25세 미만 단독세대주는 보증금·면적 기준이 더 낮아요)'],
+        amountDetail:'임차보증금의 80% 이내에서 최대 1.5억 원(만 25세 미만 단독세대주는 1.2억 원)까지, 연 2.2~3.3% 금리로 대출해줘요. 대출 기간은 2년 단위로 최장 10년까지 연장할 수 있어요.',
+        applyMethod:'기금e든든(온라인) 또는 취급은행(우리·KB국민·신한·NH농협·하나 등) 방문',
+        officialUrl:'https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp',
+        asOf:'2026년 11월 확인',caution:'금리와 한도는 매년(때로 분기별) 조정되니 신청 시점 기준으로 다시 확인하세요.',
+        docs:[['임대차계약서 사본','본인 보관','임차보증금과 계약 내용을 확인해요.'],['소득금액증명원','국세청 홈택스','연소득 기준 확인용이에요.'],['가족관계증명서·주민등록등본','정부24 또는 주민센터','세대주 여부와 가구 구성을 확인해요.']]},
+      {id:'culture',title:'청년문화예술패스',agency:'문화체육관광부',category:'문화',amount:'공연·전시·도서 15만~20만 원(거주지별 차등)',age:[19,20],
+        status:{kind:'periodic-closed',label:'2026년 접수 마감'},
+        description:'만 19~20세 청년에게 공연·전시·영화 관람과 도서 구입비를 지원하는 문화체육관광부 사업이에요.',
+        eligibilityDetail:['만 19~20세(대상 출생연도는 매년 바뀌어요)','생애 최초 1회만 지원돼요(과거에 이용했다면 재신청 불가)','전국 약 28만 명 한정으로 선착순 모집해요'],
+        amountDetail:'수도권(서울·인천·경기) 거주자는 15만 원, 비수도권 거주자는 20만 원을 공연·전시·영화 관람 및 도서 구입에 쓸 수 있어요.',
+        applyMethod:'청년문화예술패스 누리집(youthculturepass.or.kr) 회원가입 후 온라인 신청(선착순)',
+        officialUrl:'https://youthculturepass.or.kr/',
+        asOf:'2026년 11월 확인',caution:'2026년 접수(2~6월)는 이미 마감됐어요. 연 1회 사업이니 다음 공고를 확인하세요.',
+        docs:[['신분증 사본','본인 지참','본인 인증과 출생연도 확인용이에요.'],['거주지 확인 서류','정부24 또는 주민센터','거주 지역에 따른 지원 금액 확인용이에요.'],['계좌·결제수단 정보','이용 중인 은행 또는 간편결제','포인트 지급·정산용이에요.']]}
+    ];
+    const escapeHTML = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const GLOSSARY = {
+      '기준 중위소득':'국가가 매년 발표하는, 전체 가구를 소득순으로 줄 세웠을 때 한가운데 가구의 소득이에요. "중위소득 60% 이하"는 그 금액의 60%보다 적게 버는 가구라는 뜻이에요.',
+      '소득인정액':'실제로 버는 돈(소득)에 집·차 같은 재산을 소득으로 환산한 금액을 더해, 정부가 "실제 형편"을 가늠하는 기준 금액이에요.',
+      '무주택':'본인 명의로 된 집이 없다는 뜻이에요. 전·월세나 가족 집에 사는 경우 보통 여기에 해당돼요.',
+      '세대주':'주민등록상 한 가구를 대표하는 사람이에요. 혼자 살면 보통 본인이 세대주가 되고, "예비 세대주"는 지금은 세대가 안 나뉘었지만 곧 분리될 예정인 사람을 말해요.',
+      '비과세':'세금을 매기지 않는다는 뜻이에요. 보통 이자에는 세금이 붙는데, 비과세면 그 세금을 내지 않아도 돼요.',
+      '본인부담금':'전체 비용 중 지원금을 빼고 내가 직접 내야 하는 금액이에요.',
+      '순자산':'내가 가진 재산에서 대출 같은 빚을 뺀, 실제로 남는 재산 금액이에요.',
+      '전용면적':'집에서 혼자 쓰는 공간의 넓이예요. 계단·복도 같은 공용 공간은 포함하지 않아요.',
+      '임차보증금':'전세나 월세로 집을 빌릴 때 집주인에게 맡겨두는 보증금이에요.',
+      '구직촉진수당':'구직 활동을 하는 동안 생활비 부담을 덜어주기 위해 나라에서 매달 주는 돈이에요.',
+      '선착순':'정해진 인원이 찰 때까지 신청한 순서대로 지원해준다는 뜻이에요. 늦게 신청하면 마감될 수 있어요.',
+      '자립정착금':'보호시설에서 나온 자립준비청년이 처음 독립할 때 한 번에 지급받는 목돈이에요.',
+      '매칭':'내가 넣은 돈만큼(또는 그에 비례해서) 정부가 같이 돈을 보태주는 방식을 말해요.'
+    };
+    function withTerms(text){
+      return Object.keys(GLOSSARY).reduce((acc,term)=>acc.split(term).join(`<button type="button" class="term" data-term="${escapeHTML(term)}">${term}</button>`),text);
+    }
+    const recordFor = id => state.saved[id] || {status:'관심',docs:[]};
+    function persist(){
+      try { localStorage.setItem(KEY,JSON.stringify(state)); } catch { storageFailed = true; }
+      $('#storageWarning').hidden = !storageFailed;
+    }
+    function toast(message){ clearTimeout(toastTimer); $('#toast').textContent = message; toastTimer = setTimeout(()=>$('#toast').textContent='',2600); }
+    function matches(p){
+      const a = state.profile; if(!a) return false;
+      if(a.age<p.age[0] || a.age>p.age[1]) return false;
+      if(p.single && a.household!=='single') return false;
+      if(p.housing && a.housing!==p.housing) return false;
+      if(p.job && a.job!==p.job && a.job!=='unknown') return false;
+      if(p.incomeExcludeHigh && a.income==='high') return false;
+      if(p.incomeRequireLow && a.income!=='low' && a.income!=='unknown') return false;
+      if(p.independentYouth && a.independentYouth!=='yes' && a.independentYouth!=='unknown') return false;
+      return true;
+    }
+    const unconfirmed = p => (p.job && state.profile?.job==='unknown') || ((p.incomeExcludeHigh||p.incomeRequireLow) && state.profile?.income==='unknown') || (p.independentYouth && state.profile?.independentYouth==='unknown');
+    function setStep(next,focus=true){
+      step = next;
+      document.querySelectorAll('[data-step]').forEach(el=>el.hidden=Number(el.dataset.step)!==step);
+      $('#backButton').hidden=step===0; $('#cancelEdit').hidden=!state.profile;
+      $('#stepLabel').textContent=`${step+1} / 3단계`; $('#progress').style.width=`${(step+1)/3*100}%`;
+      $('#nextButton').textContent=step===2?'맞춤 지원 보기':'다음'; $('#formError').textContent='';
+      if(focus) document.querySelector(`[data-step="${step}"] input, [data-step="${step}"] select`).focus();
+    }
+    function applyFont(){ document.documentElement.classList.toggle('large',state.large); $('#fontButton').setAttribute('aria-pressed',String(state.large)); $('#fontButton').textContent=state.large?'기본 글씨':'큰 글씨'; }
+    function showDashboard(){ $('#onboarding').hidden=true; $('#dashboard').hidden=false; render(); }
+    function card(p){
+      const saved=!!state.saved[p.id], record=recordFor(p.id), statusClass=p.status.kind==='open'?'':'urgent';
+      return `<article class="card"><div class="card-top"><span class="pill">${p.category} · ${p.agency}</span><span class="deadline ${statusClass}">${p.status.label}</span></div><h3>${p.title}</h3><p class="amount">${p.amount}</p><p class="description muted">${p.description}</p><p class="reason">${unconfirmed(p)?'소득·직업 등 조건을 추가로 확인해주세요.':'입력한 답변과 조건이 대체로 맞아요.'}</p>${saved?`<p class="check-count">${record.status} · 서류 ${record.docs.length}/${p.docs.length}</p>`:''}<div class="card-bottom"><button class="save" data-save="${p.id}" aria-pressed="${saved}" aria-label="${p.title} ${saved?'관심 해제':'관심 저장'}">${saved?'저장됨':'관심 저장'}</button><button data-open="${p.id}">자세히 보기</button></div></article>`;
+    }
+    function render(){
+      if(!state.profile)return;
+      const saved=programs.filter(p=>state.saved[p.id]);
+      $('#profileSummary').innerHTML=`<span class="pill">나의 답변</span><span>${state.profile.age}세 · ${escapeHTML(state.profile.region)} · ${state.profile.household==='single'?'1인 가구':'함께 거주'}</span>`;
+      document.querySelectorAll('[data-tab]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tab===tab)));
+      const list=(tab==='saved'?saved:programs.filter(matches)).slice().sort((a,b)=>Number(unconfirmed(a))-Number(unconfirmed(b)));
+      $('#results').innerHTML=`<div class="section-top"><div><h2>${tab==='saved'?'관심·신청 관리':'확인해볼 만한 지원'} <span class="muted">${list.length}개</span></h2><p class="small muted">${tab==='saved'?'저장한 제도의 서류 준비와 신청 상태를 관리해요.':'복지로 등 공식 정보를 기준으로 정리했어요. 실제 수급 자격 판정은 각 기관에서 진행돼요.'}</p></div></div><div class="grid">${list.map(card).join('')||`<div class="empty"><h3>${tab==='saved'?'아직 저장한 제도가 없어요':'조건에 맞는 제도가 없어요'}</h3><p class="muted">${tab==='saved'?'맞춤 추천에서 관심 있는 제도를 저장해보세요.':'답변을 수정하거나 복지로·정부24에서 다른 지원을 확인해보세요.'}</p></div>`}</div>`;
+    }
+    function toggleSave(id){
+      if(state.saved[id]) delete state.saved[id]; else state.saved[id]={status:'관심',docs:[]};
+      persist(); render(); toast(state.saved[id]?'관심 제도를 저장했어요.':'관심 저장과 해당 준비 기록을 해제했어요.');
+    }
+    function syncDialog(){
+      if(!openedId)return;
+      const record=recordFor(openedId), saved=!!state.saved[openedId];
+      $('#dialogSave').textContent=saved?'관심 저장 해제':'관심 저장'; $('#dialogSave').setAttribute('aria-pressed',String(saved));
+      $('#applicationStatus').value=record.status;
+      document.querySelectorAll('[data-doc]').forEach(box=>box.checked=record.docs.includes(Number(box.dataset.doc)));
+      $('#docProgress').textContent=`준비한 서류 ${record.docs.length} / ${programs.find(p=>p.id===openedId).docs.length}개`;
+    }
+    function openDetail(id){
+      const p=programs.find(p=>p.id===id); if(!p)return; openedId=id;
+      const statusClass=p.status.kind==='open'?'':'urgent';
+      $('#detailContent').innerHTML=`<div class="dialog-top"><span class="pill">${p.category} · ${p.agency}</span><button id="closeDialog" aria-label="지원 상세 닫기">닫기</button></div><h2 id="detailTitle">${p.title}</h2><p class="deadline ${statusClass}">${p.status.label}</p><p class="amount">${p.amount}</p><p>${withTerms(p.description)}</p><p class="small muted">점선 밑줄 친 단어를 누르면 쉬운 설명이 펼쳐져요.</p><h3>핵심 자격 조건</h3><ul>${p.eligibilityDetail.map(t=>`<li>${withTerms(t)}</li>`).join('')}</ul><div class="box"><strong>지원 내용</strong><p>${withTerms(p.amountDetail)}</p></div><h3>신청 방법</h3><p>${p.applyMethod}</p><p><a class="link" href="${p.officialUrl}" target="_blank" rel="noopener noreferrer">공식 안내 페이지 바로가기 ↗</a></p><p class="small muted">확인 기준: ${p.asOf} · ${p.caution}</p><h3>보통 준비하는 서류</h3><p id="docProgress" class="small muted" aria-live="polite"></p><p class="small muted">실제 제출 서류는 신청 기관의 최신 공고를 따르세요. 체크하면 관심 제도로 자동 저장돼요.</p>${p.docs.map((doc,index)=>`<label class="doc"><input type="checkbox" data-doc="${index}"><span><strong>${doc[0]}</strong><small>발급·준비: ${doc[1]}</small><small>${doc[2]}</small></span></label>`).join('')}<label class="field" for="applicationStatus" style="margin-top:1rem">나의 신청 상태<select id="applicationStatus"><option>관심</option><option>준비 중</option><option>제출 완료</option></select></label><p class="small muted">‘제출 완료’는 실제 접수 여부와 별개인 개인 기록이에요.</p><div class="actions"><button id="dialogSave"></button><button id="doneDialog" class="primary">확인</button></div>`;
+      syncDialog(); $('#detail').showModal(); $('#closeDialog').focus();
+    }
+    $('#profileForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      if(step===0 && (!$('#age').checkValidity() || !$('#region').value)) { $('#formError').textContent='만 나이(0~120세 정수)와 거주 지역을 확인해주세요.'; return; }
+      if(step<2){setStep(step+1);return;}
+      state.profile={age:Number($('#age').value),region:$('#region').value,household:$('#household').value,housing:$('#housing').value,job:$('#job').value,income:$('#income').value,independentYouth:$('#independentYouth').value};
+      persist(); tab='recommend'; showDashboard(); $('#editProfile').focus(); toast('답변에 맞는 지원 제도를 찾았어요.');
+    });
+    // 숨겨진 단계의 필드는 필수 검증 대상에서 제외합니다.
+    $('#profileForm').noValidate=true;
+    $('#backButton').onclick=()=>setStep(step-1);
+    $('#cancelEdit').onclick=showDashboard;
+    $('#editProfile').onclick=()=>{
+      for(const [key,value] of Object.entries(state.profile)) if($('#'+key)) $('#'+key).value=value;
+      $('#dashboard').hidden=true; $('#onboarding').hidden=false; setStep(0);
+    };
+    document.querySelector('nav').addEventListener('click',event=>{const button=event.target.closest('[data-tab]');if(button){tab=button.dataset.tab;render();}});
+    $('#results').addEventListener('click',event=>{
+      const open=event.target.closest('[data-open]'), save=event.target.closest('[data-save]');
+      if(open)openDetail(open.dataset.open);
+      if(save){toggleSave(save.dataset.save);document.querySelector(`[data-save="${save.dataset.save}"]`)?.focus();}
+    });
+    $('#detail').addEventListener('click',event=>{
+      const term=event.target.closest('.term');
+      if(term){
+        const next=term.nextElementSibling;
+        if(next && next.classList.contains('term-def') && next.dataset.term===term.dataset.term){ next.remove(); }
+        else{
+          const def=document.createElement('span');
+          def.className='term-def'; def.dataset.term=term.dataset.term; def.textContent=GLOSSARY[term.dataset.term]||'';
+          term.after(def);
+        }
+        return;
+      }
+      if(event.target.closest('#closeDialog, #doneDialog'))$('#detail').close();
+      if(event.target.closest('#dialogSave')){toggleSave(openedId);syncDialog();}
+    });
+    $('#detail').addEventListener('change',event=>{
+      if(!event.target.matches('[data-doc], #applicationStatus'))return;
+      const record=state.saved[openedId] ||= {status:'관심',docs:[]};
+      if(event.target.matches('[data-doc]')){record.docs=[...document.querySelectorAll('[data-doc]:checked')].map(el=>Number(el.dataset.doc));if(record.status==='관심')record.status='준비 중';}
+      else record.status=event.target.value;
+      persist();render();syncDialog();
+    });
+    $('#detail').addEventListener('close',()=>{const id=openedId;openedId=null;(document.querySelector(`[data-open="${id}"]`)||document.querySelector('nav button[aria-pressed="true"]'))?.focus();});
+    $('#fontButton').onclick=()=>{state.large=!state.large;applyFont();persist();};
+    $('#resetButton').onclick=()=>{
+      if(!confirm('이 브라우저에 저장한 답변, 관심 제도, 서류 체크와 설정을 모두 삭제할까요?'))return;
+      try{localStorage.removeItem(KEY);}catch{storageFailed=true;}
+      state=freshState(); $('#profileForm').reset(); $('#dashboard').hidden=true; $('#onboarding').hidden=false;tab='recommend';setStep(0);applyFont();$('#storageWarning').hidden=!storageFailed;toast('저장된 기록을 삭제했어요.');
+    };
+    applyFont();setStep(0,false);$('#storageWarning').hidden=!storageFailed;if(state.profile)showDashboard();
+  </script>
+</body>
+</html>
